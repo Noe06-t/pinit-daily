@@ -1,0 +1,556 @@
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  --font-display: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Core palette — keep new colors to a minimum; avatar cosmetics are exempt */
+  --color-bg: #0f1b2d;
+  --color-surface: #1c2e4a;
+  --color-text: #f4f1e8;
+  --color-text-muted: #94a7c4;
+  --color-primary: #ffb627;
+  --color-primary-dark: #c98a0f;
+  --color-accent: #2ec4b6;
+  --color-danger: #ff5a5f;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Holographic Smoked-Glass Surfaces */
+.holo-panel {
+  position: relative;
+  background: linear-gradient(135deg, rgba(28, 46, 74, 0.86) 0%, rgba(15, 27, 45, 0.92) 100%);
+  border: 1px solid rgba(46, 196, 182, 0.16);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.holo-panel-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.holo-surface-inset {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(226, 232, 240, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Clean Optical Corner Brackets */
+.holo-corners {
+  position: relative;
+}
+
+.holo-corners::before,
+.holo-corners::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(125deg, rgba(46, 196, 182, 0.5) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 182, 39, 0.4) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+}
+
+.btn-icon {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Tactile Holographic Buttons */
+.holo-btn-primary,
+.holo-btn-secondary,
+.holo-btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.holo-btn-primary {
+  position: relative;
+  overflow: hidden;
+  color: #2b1a00;
+  background: linear-gradient(135deg, #ffcc4d 0%, var(--color-primary) 100%);
+  border: 1px solid rgba(255, 224, 153, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 4px 0 var(--color-primary-dark),
+    0 10px 24px rgba(255, 182, 39, 0.3);
+  transition:
+    transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 150ms ease;
+}
+
+.holo-btn-primary :where(span, .btn-icon) {
+  color: #2b1a00;
+}
+
+.holo-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 0 var(--color-primary-dark),
+    0 12px 28px rgba(255, 182, 39, 0.42);
+}
+
+.holo-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 0 var(--color-primary-dark),
+    0 4px 12px rgba(255, 182, 39, 0.26);
+}
+
+/* A slow breathing glow on the main call-to-action buttons, to invite the tap */
+.holo-btn-glow {
+  animation: holoGlowPulse 2.6s ease-in-out infinite;
+}
+
+.holo-btn-glow:disabled {
+  animation: none;
+  opacity: 0.55;
+}
+
+@keyframes holoGlowPulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 4px 0 var(--color-primary-dark),
+      0 10px 24px rgba(255, 182, 39, 0.3);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 4px 0 var(--color-primary-dark),
+      0 14px 34px rgba(255, 182, 39, 0.55);
+  }
+}
+
+.holo-btn-secondary {
+  position: relative;
+  background: linear-gradient(135deg, rgba(244, 241, 232, 0.09) 0%, rgba(148, 167, 196, 0.05) 100%);
+  border: 1px solid rgba(46, 196, 182, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 rgba(0, 0, 0, 0.45);
+  transition:
+    transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.holo-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(46, 196, 182, 0.65);
+  background: linear-gradient(135deg, rgba(46, 196, 182, 0.16) 0%, rgba(46, 196, 182, 0.06) 100%);
+}
+
+.holo-btn-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.holo-btn-accent {
+  position: relative;
+  color: #062a26;
+  background: linear-gradient(135deg, rgba(46, 196, 182, 0.9) 0%, rgba(46, 196, 182, 0.72) 100%);
+  border: 1px solid rgba(190, 242, 236, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 3px 0 rgba(10, 90, 83, 0.85);
+  transition:
+    transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms ease;
+}
+
+.holo-btn-accent :where(span, .btn-icon) {
+  color: #062a26;
+}
+
+.holo-btn-accent:hover:not(:disabled) {
+  border-color: rgba(190, 242, 236, 0.85);
+  filter: brightness(1.05);
+}
+
+.holo-btn-accent:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 rgba(10, 90, 83, 0.85);
+}
+
+/* Prismatic Text Accent */
+.holo-text-prism {
+  background: linear-gradient(95deg, var(--color-text) 6%, var(--color-accent) 52%, var(--color-primary) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.01em;
+}
+
+/* Leaflet & Map Styles */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+}
+
+.leaflet-container.map-theme-paper .leaflet-tile-pane {
+  filter: sepia(0.24) saturate(0.88) contrast(1.04) brightness(0.98);
+}
+
+.leaflet-container.map-theme-night {
+  background: var(--color-bg);
+}
+
+/* PinIt Daily's branded tiles: a plain dark basemap re-tinted toward the
+   navy/gold palette via CSS filter, since self-hosting real custom vector
+   tiles isn't viable for a Devvit app. */
+.leaflet-tile.pinit-tile-branded {
+  filter: hue-rotate(185deg) saturate(2.1) brightness(0.8) contrast(1.08);
+}
+
+.pinit-avatar-marker,
+.pinit-target-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.pinit-map-theme-switcher {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 400;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  max-width: calc(100vw - 24px);
+}
+
+.pinit-map-theme-btn {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.pinit-map-theme-btn:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(28, 46, 74, 0.95);
+  color: var(--color-text);
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(46, 196, 182, 0.3);
+  padding: 2px;
+}
+
+.leaflet-popup-tip {
+  background: rgba(28, 46, 74, 0.95);
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Avatar customization modal */
+.avatar-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  padding: 16px;
+}
+
+.avatar-modal-panel {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  border-radius: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 196, 182, 0.45) transparent;
+}
+
+.avatar-modal-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.avatar-modal-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.avatar-modal-panel::-webkit-scrollbar-thumb {
+  background-color: rgba(46, 196, 182, 0.45);
+  border-radius: 999px;
+}
+
+.avatar-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-modal-header h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.avatar-modal-header p {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.avatar-modal-close {
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.avatar-modal-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.avatar-modal-preview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.avatar-modal-preview-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.avatar-modal-preview-name {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(46, 196, 182, 0.4);
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.avatar-modal-karma-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-primary);
+}
+
+.avatar-modal-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.avatar-modal-option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.avatar-modal-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.avatar-modal-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.avatar-color-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.avatar-option-btn {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  white-space: normal;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-option-selected {
+  background: linear-gradient(135deg, rgba(46, 196, 182, 0.26) 0%, rgba(255, 182, 39, 0.16) 100%);
+  border-color: rgba(46, 196, 182, 0.55);
+  color: var(--color-text);
+}
+
+.avatar-option-locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.avatar-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-modal-footer-btn {
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+@keyframes pinDrop {
+  0% {
+    transform: translateY(-16px) scale(0.88);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(3px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-pin-drop {
+  animation: pinDrop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-float {
+  animation: heroFloat 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-float,
+  .animate-pin-drop,
+  .holo-btn-glow {
+    animation: none;
+  }
+}
+
+/* Mobile layout fixes */
+@media (max-width: 560px) {
+  .pinit-map-theme-btn {
+    padding: 5px 9px;
+    font-size: 0.68rem;
+  }
+
+  .avatar-modal-header {
+    padding: 14px 16px;
+  }
+
+  .avatar-modal-body {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .avatar-modal-preview {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .avatar-modal-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .avatar-modal-footer {
+    padding: 12px 16px;
+  }
+}

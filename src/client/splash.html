@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" type="text/css" href="splash.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>PinIt Daily</title>
+  </head>
+  <body class="app">
+    <div class="hero-badge" aria-hidden="true"></div>
+    <div class="content">
+      <h1 class="title" id="title"></h1>
+      <p class="tagline">Guess real places from a single photo.</p>
+      <p class="slogan">New challenge every day.</p>
+    </div>
+    <div>
+      <button class="start-button holo-btn-primary holo-btn-glow" id="start-button"></button>
+    </div>
+    <footer class="footer">
+      <div class="docs-link" tabindex="0" id="docs-link">Docs</div>
+      <span class="divider">|</span>
+      <div class="docs-link" tabindex="0" id="playtest-link">r/Devvit</div>
+      <span class="divider">|</span>
+      <div class="docs-link" tabindex="0" id="discord-link">Discord</div>
+    </footer>
+    <script type="module" src="splash.ts" defer></script>
+  </body>
+</html>

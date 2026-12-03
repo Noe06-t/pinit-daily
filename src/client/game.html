@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" type="text/css" href="game.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="full-screen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="360-fullscreen" content="true" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>PinIt Daily</title>
+  </head>
+  <body>
+    <div id="earth-hero"></div>
+    <div class="overlay">
+      <h1 class="title holo-text-prism" id="title"></h1>
+      <p class="slogan">You are not so far</p>
+      <p class="earth-hint" id="earth-hint">Tap the Earth to play</p>
+      <div class="counter-row holo-panel holo-panel-blur holo-corners">
+        <span class="counter-label">All-time Champion</span>
+        <span class="counter-value" id="counter-value">&mdash;</span>
+      </div>
+      <div class="hero-actions-row">
+        <button class="avatar-launcher holo-panel holo-panel-blur holo-corners" type="button" id="avatar-launcher-btn">
+          <span id="avatar-launcher-preview" class="avatar-launcher-preview"></span>
+          <span class="avatar-launcher-label">Customize avatar</span>
+        </button>
+        <button class="leaderboard-launcher holo-panel holo-panel-blur holo-corners" type="button" id="leaderboard-launcher-btn">
+          <span class="leaderboard-launcher-label">Leaderboard</span>
+        </button>
+      </div>
+      <footer class="footer">
+        <div class="docs-link" tabindex="0" id="docs-link">Docs</div>
+        <span class="divider">|</span>
+        <div class="docs-link" tabindex="0" id="playtest-link">r/Devvit</div>
+        <span class="divider">|</span>
+        <div class="docs-link" tabindex="0" id="discord-link">Discord</div>
+      </footer>
+    </div>
+    <div id="map-view" class="map-view map-view-hidden">
+      <div id="map-container" class="map-container"></div>
+
+      <div id="round-clue-screen" class="round-clue-screen round-clue-screen-hidden">
+        <div class="round-clue-card holo-panel holo-panel-blur holo-corners">
+          <span class="round-clue-timer font-mono" id="round-clue-timer">60s</span>
+          <img id="round-clue-image" class="round-clue-image" alt="Where is this?" referrerpolicy="no-referrer" />
+          <p class="round-clue-text" id="round-clue-text"></p>
+          <div class="round-clue-actions">
+            <button class="holo-btn-primary holo-btn-glow round-clue-guess-btn" type="button" id="round-clue-guess-btn">
+              Pinit! Guess now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="map-hud" class="map-hud holo-panel holo-panel-blur holo-corners">
+        <span class="map-timer font-mono" id="map-timer">60s</span>
+        <span class="map-status" id="map-status"></span>
+        <button class="holo-btn-primary holo-btn-glow" type="button" id="map-confirm-btn" disabled>Confirm pin</button>
+      </div>
+    </div>
+    <div id="game-over-view" class="game-over-view game-over-view-hidden"></div>
+    <script type="module" src="game.ts" defer></script>
+  </body>
+</html>
