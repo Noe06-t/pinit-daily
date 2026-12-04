@@ -65,13 +65,11 @@ export type TranslationDict = {
     backToGlobe: string;
   };
   play: {
-    clueLabel: string;
     instructions: (username: string) => string;
     placedCoords: string;
     awaitingClick: string;
     zoomBtn: string;
     photoUnavailable: string;
-    photoFallbackHint: string;
     validating: string;
     confirmPin: string;
     placeCharacterHint: string;
@@ -105,7 +103,7 @@ export type TranslationDict = {
     postFailed: string;
     replayTraining: string;
     submitPhotoCta: string;
-    roundSummaryLine: (idx: number, clue: string) => string;
+    roundSummaryLine: (idx: number) => string;
     dailyLeaderboardTitle: string;
     dailyLeaderboardSub: string;
     playersCount: (count: number) => string;
@@ -173,6 +171,11 @@ export type TranslationDict = {
     pickPhoto: string;
     privacyTip: string;
     stepLocation: string;
+    stepDetails: string;
+    stepOf: (current: number, total: number) => string;
+    back: string;
+    next: string;
+    chooseStyleHint: string;
     locating: string;
     useGps: string;
     addressPlaceholder: string;
@@ -183,15 +186,12 @@ export type TranslationDict = {
     placePlaceholder: string;
     countryLabel: string;
     countryPlaceholder: string;
-    clueLabel: string;
-    cluePlaceholder: string;
     publishing: string;
     publishPersonal: string;
     wikiPlaceholder: string;
     searching: string;
     searchBtn: string;
     changePlace: string;
-    wikiCluePlaceholder: string;
     wikiCountryPlaceholder: string;
     sending: string;
     publishWiki: string;
@@ -204,12 +204,11 @@ export type TranslationDict = {
       addressError: string;
       needPhoto: string;
       needCoords: string;
-      needNameClue: string;
+      needName: string;
       submitError: string;
       networkError: string;
       wikiNotFound: string;
       wikiNetwork: string;
-      needWikiClue: string;
     };
     successPersonal: (name: string, bonus: number) => string;
     successWiki: (title: string, bonus: number) => string;
@@ -256,14 +255,12 @@ const en: TranslationDict = {
     backToGlobe: 'Globe Menu',
   },
   play: {
-    clueLabel: 'Clue Word',
     instructions: (username) =>
       `Drop ${username} anywhere on the map. Lower total distance across both rounds earns more Karma.`,
     placedCoords: 'Dropped pin',
     awaitingClick: 'Awaiting click',
     zoomBtn: 'Zoom',
     photoUnavailable: 'Photo unavailable',
-    photoFallbackHint: 'Use the clue word to drop your explorer on the map.',
     validating: 'Confirming...',
     confirmPin: 'Confirm Position',
     placeCharacterHint: 'Click the map to place your pin',
@@ -297,7 +294,7 @@ const en: TranslationDict = {
     postFailed: 'Could not post',
     replayTraining: 'Play Training',
     submitPhotoCta: 'Submit Photo (+5 Karma)',
-    roundSummaryLine: (idx, clue) => `Round ${idx} · Clue "${clue}"`,
+    roundSummaryLine: (idx) => `Round ${idx}`,
     dailyLeaderboardTitle: 'Daily Leaderboard · Lowest Distance Wins',
     dailyLeaderboardSub: '#1 earns +250 Karma · #2 earns +150 Karma · #3 earns +75 Karma',
     playersCount: (count) => `${count} ${count === 1 ? 'player' : 'players'}`,
@@ -379,7 +376,7 @@ const en: TranslationDict = {
     },
   },
   submitModal: {
-    title: 'Submit a Location (+20 Karma)',
+    title: 'Submit a Location (+5 Karma)',
     subtitle: 'Share your own outdoor photo with live GPS, or add a landmark from Wikipedia.',
     close: 'Close',
     tabPersonal: 'My Photo & GPS',
@@ -388,29 +385,31 @@ const en: TranslationDict = {
     changePhoto: 'Change Photo',
     pickPhoto: 'Take / Choose Photo',
     privacyTip: 'Privacy tip: avoid street numbers or license plates.',
-    stepLocation: '2. Live GPS or Address',
+    stepLocation: '2. Pin the Location',
+    stepDetails: '3. Place Details',
+    stepOf: (current, total) => `Step ${current} of ${total}`,
+    back: 'Back',
+    next: 'Next',
+    chooseStyleHint: 'Pick a map style if the terrain is hard to see.',
     locating: 'Locating...',
     useGps: 'Use Live GPS',
     addressPlaceholder: 'Or search city / street (e.g. Lyon Bellecour)...',
     centerBtn: 'Locate',
     coordsLocked: (lat, lng) => `Locked: ${lat}°, ${lng}°`,
-    coordsHint: 'Click the mini-map or use GPS to lock coordinates.',
+    coordsHint: 'Click the map to drop your pin, then zoom in for accuracy.',
     placeLabel: 'District / City',
     placePlaceholder: 'e.g. Old Town',
     countryLabel: 'Country',
     countryPlaceholder: 'e.g. France',
-    clueLabel: 'Clue (1 word)',
-    cluePlaceholder: 'e.g. Lantern',
     publishing: 'Publishing...',
-    publishPersonal: 'Publish Challenge (+20 Karma)',
+    publishPersonal: 'Publish Challenge (+5 Karma)',
     wikiPlaceholder: 'e.g. Mont-Saint-Michel, Petra, Reykjavik...',
     searching: 'Searching...',
     searchBtn: 'Search',
     changePlace: 'Change',
-    wikiCluePlaceholder: 'e.g. Tide, Basalt...',
     wikiCountryPlaceholder: 'e.g. France, Iceland...',
     sending: 'Submitting...',
-    publishWiki: 'Publish Location (+20 Karma)',
+    publishWiki: 'Publish Location (+5 Karma)',
     errors: {
       invalidImage: 'Unable to load that image. Please try a JPG or PNG file.',
       gpsUnavailable: 'Live geolocation is not supported in this browser.',
@@ -420,12 +419,11 @@ const en: TranslationDict = {
       addressError: 'Address search failed.',
       needPhoto: 'Please add an outdoor photo first.',
       needCoords: 'Use live GPS, search an address, or click on the mini-map.',
-      needNameClue: 'Enter both a location name and a 1-word clue.',
+      needName: 'Enter a location name.',
       submitError: 'Submission failed.',
       networkError: 'Network error while publishing.',
       wikiNotFound: 'No geotagged Wikipedia place with an image found.',
       wikiNetwork: 'Could not reach Wikipedia right now.',
-      needWikiClue: 'Please enter a 1-word clue.',
     },
     successPersonal: (name, bonus) => `"${name}" is live! You earned +${bonus} Karma.`,
     successWiki: (title, bonus) => `"${title}" joined the challenge pool! (+${bonus} Karma)`,
@@ -472,14 +470,12 @@ const fr: TranslationDict = {
     backToGlobe: 'Menu Globe',
   },
   play: {
-    clueLabel: 'Mot-indice',
     instructions: (username) =>
       `Pose ${username} sur la carte. Moins tu cumules de kilomètres sur les 2 manches, plus tu gagnes de Karma.`,
     placedCoords: 'Coordonnées posées',
     awaitingClick: 'En attente de clic',
     zoomBtn: 'Zoomer',
     photoUnavailable: 'Photo indisponible',
-    photoFallbackHint: 'Appuie-toi sur le mot-indice pour placer ton explorateur.',
     validating: 'Validation...',
     confirmPin: 'Valider ma position',
     placeCharacterHint: 'Clique sur la carte pour poser ton point',
@@ -513,7 +509,7 @@ const fr: TranslationDict = {
     postFailed: 'Échec de la publication',
     replayTraining: 'Rejouer en Entraînement',
     submitPhotoCta: 'Proposer ma photo (+5 Karma)',
-    roundSummaryLine: (idx, clue) => `Manche ${idx} · Indice « ${clue} »`,
+    roundSummaryLine: (idx) => `Manche ${idx}`,
     dailyLeaderboardTitle: 'Classement du jour · Plus petite distance gagnante',
     dailyLeaderboardSub: '#1 gagne +250 Karma · #2 gagne +150 Karma · #3 gagne +75 Karma',
     playersCount: (count) => `${count} joueur${count > 1 ? 's' : ''}`,
@@ -595,7 +591,7 @@ const fr: TranslationDict = {
     },
   },
   submitModal: {
-    title: 'Proposer un lieu (+20 Karma)',
+    title: 'Proposer un lieu (+5 Karma)',
     subtitle: 'Ajoute ta photo extérieure avec GPS en direct ou cherche un monument Wikipédia.',
     close: 'Fermer',
     tabPersonal: 'Ma photo & GPS',
@@ -604,29 +600,31 @@ const fr: TranslationDict = {
     changePhoto: 'Changer la photo',
     pickPhoto: 'Prendre / Choisir une photo',
     privacyTip: 'Astuce vie privée : évite numéros de rue et plaques.',
-    stepLocation: '2. GPS en direct ou adresse',
+    stepLocation: '2. Place le point sur la carte',
+    stepDetails: '3. Détails du lieu',
+    stepOf: (current, total) => `Étape ${current} sur ${total}`,
+    back: 'Retour',
+    next: 'Suivant',
+    chooseStyleHint: 'Change le style de carte si le terrain est difficile à voir.',
     locating: 'Localisation...',
     useGps: 'Ma position GPS',
     addressPlaceholder: 'Ou tape une ville / rue (ex : Lyon Bellecour)...',
     centerBtn: 'Centrer',
     coordsLocked: (lat, lng) => `Point fixé : ${lat}°, ${lng}°`,
-    coordsHint: 'Clique sur la mini-carte ou utilise le GPS.',
+    coordsHint: 'Clique sur la carte pour placer ton point, puis zoome pour être précis.',
     placeLabel: 'Quartier / Ville',
     placePlaceholder: 'Ex : Croix-Rousse',
     countryLabel: 'Pays',
     countryPlaceholder: 'Ex : France',
-    clueLabel: 'Mot-indice (1 mot)',
-    cluePlaceholder: 'Ex : Lanterne',
     publishing: 'Publication...',
-    publishPersonal: 'Publier ce défi (+20 Karma)',
+    publishPersonal: 'Publier ce défi (+5 Karma)',
     wikiPlaceholder: 'Ex : Mont-Saint-Michel, Petra, Reykjavik...',
     searching: 'Recherche...',
     searchBtn: 'Chercher',
     changePlace: 'Changer',
-    wikiCluePlaceholder: 'Ex : Marée, Basalte...',
     wikiCountryPlaceholder: 'Ex : France, Islande...',
     sending: 'Envoi...',
-    publishWiki: 'Publier ce lieu (+20 Karma)',
+    publishWiki: 'Publier ce lieu (+5 Karma)',
     errors: {
       invalidImage: 'Impossible de charger cette photo (JPG ou PNG requis).',
       gpsUnavailable: 'Géolocalisation indisponible sur ce navigateur.',
@@ -636,12 +634,11 @@ const fr: TranslationDict = {
       addressError: 'Erreur de recherche d’adresse.',
       needPhoto: 'Ajoute d’abord une photo extérieure.',
       needCoords: 'Utilise le GPS, une adresse ou clique sur la mini-carte.',
-      needNameClue: 'Renseigne le nom du lieu et un mot-indice.',
+      needName: 'Renseigne le nom du lieu.',
       submitError: 'Erreur lors de l’envoi.',
       networkError: 'Erreur réseau lors de la publication.',
       wikiNotFound: 'Aucun lieu Wikipédia avec photo et coordonnées trouvé.',
       wikiNetwork: 'Impossible de joindre Wikipédia.',
-      needWikiClue: 'Ajoute un indice en un mot.',
     },
     successPersonal: (name, bonus) => `« ${name} » est en ligne ! Tu gagnes +${bonus} Karma.`,
     successWiki: (title, bonus) => `« ${title} » rejoint les défis ! (+${bonus} Karma)`,
@@ -689,7 +686,6 @@ const es: TranslationDict = {
   },
   play: {
     ...en.play,
-    clueLabel: 'Pista',
     instructions: (username) =>
       `Coloca a ${username} en el mapa. Menos kilómetros en las 2 rondas te darán más Karma.`,
     placedCoords: 'Coordenadas',
@@ -796,7 +792,6 @@ const de: TranslationDict = {
   },
   play: {
     ...en.play,
-    clueLabel: 'Hinweiswort',
     instructions: (username) => `Setze ${username} auf die Karte. Weniger Gesamtdistanz bringt mehr Karma.`,
     placedCoords: 'Gesetzter Pin',
     awaitingClick: 'Warte auf Klick',
@@ -827,7 +822,7 @@ const de: TranslationDict = {
     copyResult: 'Ergebnis kopieren',
     copied: 'Kopiert',
     replayTraining: 'Training spielen',
-    submitPhotoCta: 'Foto senden (+20 Karma)',
+    submitPhotoCta: 'Foto senden (+5 Karma)',
     dailyLeaderboardTitle: 'Tagesrangliste · Kürzeste Distanz gewinnt',
   },
   leaderboard: {

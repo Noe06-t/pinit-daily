@@ -22,7 +22,8 @@
       "enable": true,
       "scope": "user",
       "asUser": ["SUBMIT_COMMENT"]
-    }
+    },
+    "media": true
   },
   "menu": {
     "items": [

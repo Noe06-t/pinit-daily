@@ -483,6 +483,117 @@
   cursor: pointer;
 }
 
+.submit-modal-photo-preview {
+  width: 100%;
+  height: 140px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-modal-photo-preview-filled {
+  border: 1px solid rgba(255, 182, 39, 0.4);
+}
+
+.submit-modal-photo-btn {
+  padding: 10px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.submit-modal-hint {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+.submit-modal-panel {
+  width: 100%;
+  max-width: 720px;
+  height: 88vh;
+  max-height: 88vh;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.submit-modal-progress {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+.submit-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.submit-modal-step {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.submit-modal-step-map {
+  flex: 1;
+  min-height: 0;
+}
+
+.submit-modal-footer {
+  justify-content: space-between;
+}
+
+.submit-modal-map {
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.submit-modal-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submit-modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+}
+
+.submit-modal-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.submit-modal-error {
+  font-size: 0.78rem;
+  color: var(--color-danger);
+}
+
+.submit-modal-success {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-align: center;
+  padding: 20px 0;
+}
+
 @keyframes pinDrop {
   0% {
     transform: translateY(-16px) scale(0.88);

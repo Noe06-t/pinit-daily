@@ -5,6 +5,7 @@ import { createGameMap } from './map';
 import { createGameOverView } from './gameover';
 import { openAvatarModal } from './avatarmodal';
 import { openLeaderboardModal } from './leaderboardmodal';
+import { openSubmitModal } from './submitmodal';
 import { buildAvatarSvgMarkup } from './avatar';
 import { formatKm } from './format';
 import { buildIconMarkup, setButtonContent } from './icons';
@@ -27,6 +28,7 @@ const counterValueElement = document.getElementById('counter-value') as HTMLSpan
 const avatarLauncherButton = document.getElementById('avatar-launcher-btn') as HTMLButtonElement;
 const avatarLauncherPreview = document.getElementById('avatar-launcher-preview') as HTMLSpanElement;
 const leaderboardLauncherButton = document.getElementById('leaderboard-launcher-btn') as HTMLButtonElement;
+const submitLauncherButton = document.getElementById('submit-launcher-btn') as HTMLButtonElement;
 
 const docsLink = document.getElementById('docs-link');
 const playtestLink = document.getElementById('playtest-link');
@@ -48,6 +50,7 @@ function refreshAvatarLauncherPreview(): void {
 }
 
 leaderboardLauncherButton.insertAdjacentHTML('afterbegin', buildIconMarkup('trophy', 16));
+submitLauncherButton.insertAdjacentHTML('afterbegin', buildIconMarkup('map-pin', 16));
 
 avatarLauncherButton.addEventListener('click', () => {
   soundEngine.playUiClick();
@@ -78,6 +81,24 @@ leaderboardLauncherButton.addEventListener('click', () => {
     .catch((err) => {
       console.error('Error fetching leaderboard:', err);
     });
+});
+
+submitLauncherButton.addEventListener('click', () => {
+  soundEngine.playUiClick();
+  openSubmitModal({
+    labels: labels.submitModal,
+    mapLabels: labels.map,
+    username: currentUsername,
+    avatarConfig: currentAvatarConfig,
+    uploadPhoto: async (dataUrl) => {
+      const result = await trpc.submissions.uploadPhoto.mutate({ image: dataUrl });
+      return result.mediaUrl;
+    },
+    submitLocation: async (input) => {
+      const result = await trpc.submissions.create.mutate(input);
+      return { karmaBonus: result.karmaBonus };
+    },
+  });
 });
 
 async function fetchInitialData(): Promise<void> {
@@ -257,7 +278,6 @@ async function confirmGuess(): Promise<void> {
     const round = dailyRounds[roundIndex];
     completedRounds.push({
       roundIndex,
-      clue: round?.clue ?? '',
       imageUrl: round?.imageUrl ?? '',
       guessResult: result.yourResult,
       target: result.target,

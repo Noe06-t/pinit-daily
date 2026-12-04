@@ -1,5 +1,5 @@
 import { initTRPC, TRPCError } from '@trpc/server';
-import { context, reddit } from '@devvit/web/server';
+import { context, media, reddit } from '@devvit/web/server';
 import type {
   AvatarConfig,
   ChampionRecord,
@@ -134,7 +134,6 @@ function parseCompleteInput(raw: unknown): CompleteInput {
 type SubmissionInput = {
   name: string;
   country: string;
-  clue: string;
   lat: number;
   lng: number;
   imageUrl: string;
@@ -146,12 +145,25 @@ function parseSubmissionInput(raw: unknown): SubmissionInput {
   return {
     name: String(body.name ?? '').trim().slice(0, 60),
     country: String(body.country ?? '').trim().slice(0, 50) || 'World',
-    clue: (String(body.clue ?? '').trim().split(/\s+/)[0] ?? '').slice(0, 22),
     lat: clampLat(Number(body.lat)),
     lng: clampLng(Number(body.lng)),
     imageUrl: String(body.imageUrl ?? '').trim(),
     funFact: String(body.funFact ?? '').trim().slice(0, 220),
   };
+}
+
+const MAX_UPLOAD_DATA_URL_LENGTH = 28_000_000; // ~20MB file, base64-inflated
+
+function parseUploadPhotoInput(raw: unknown): { image: string } {
+  const body = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const image = String(body.image ?? '');
+  if (!image.startsWith('data:image/')) {
+    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid image data.' });
+  }
+  if (image.length > MAX_UPLOAD_DATA_URL_LENGTH) {
+    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Image is too large (max ~20MB).' });
+  }
+  return { image };
 }
 
 function parseSetAvatarInput(raw: unknown): AvatarConfig {
@@ -172,6 +184,17 @@ function isPostId(value: string): value is `t3_${string}` {
 
 function safeModulo(value: number, size: number): number {
   return ((value % size) + size) % size;
+}
+
+/** Catalog/admin entries use the Wikimedia-only image proxy; player-submitted photos are hosted on Reddit's own media CDN via `media.upload()`. */
+function isAllowedSubmissionImageUrl(url: string): boolean {
+  if (url.startsWith('/api/image-proxy?url=')) return true;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && parsed.hostname.endsWith('.redd.it');
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -207,7 +230,6 @@ function submissionToLocation(submission: SubmittedLocation): LocationEntry {
     id: submission.id,
     name: submission.name,
     country: submission.country,
-    clue: submission.clue,
     lat: submission.lat,
     lng: submission.lng,
     imageUrl: submission.imageUrl,
@@ -303,7 +325,6 @@ export const appRouter = router({
       const rounds = [first, second].map((loc, idx) => ({
         id: loc.id,
         roundIndex: idx,
-        clue: loc.clue,
         imageUrl: loc.imageUrl,
         sourceLabel: loc.sourceLabel,
         submittedBy: loc.submittedBy,
@@ -379,7 +400,6 @@ export const appRouter = router({
           lat: target.lat,
           lng: target.lng,
           funFact: target.funFact,
-          clue: target.clue,
         },
         communityPins,
         communityAverageDistanceKm,
@@ -503,7 +523,6 @@ export const appRouter = router({
         rounds: rounds.map((loc, idx) => ({
           id: loc.id,
           roundIndex: idx,
-          clue: loc.clue,
           imageUrl: loc.imageUrl,
           sourceLabel: loc.sourceLabel,
           submittedBy: loc.submittedBy,
@@ -548,7 +567,6 @@ export const appRouter = router({
             lat: target.lat,
             lng: target.lng,
             funFact: target.funFact,
-            clue: target.clue,
           },
           communityPins: [],
           communityAverageDistanceKm: null,
@@ -562,16 +580,26 @@ export const appRouter = router({
       return submissions.slice().reverse();
     }),
 
+    uploadPhoto: publicProcedure.input(parseUploadPhotoInput).mutation(async ({ ctx, input }) => {
+      await enforceRateLimit(ctx.username, { action: 'submissions.uploadPhoto', limit: 5, windowSeconds: 3600 });
+      try {
+        const uploaded = await media.upload({ url: input.image, type: 'image' });
+        return { mediaUrl: uploaded.mediaUrl };
+      } catch {
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Unable to upload that image.' });
+      }
+    }),
+
     create: publicProcedure.input(parseSubmissionInput).mutation(async ({ ctx, input }) => {
       await enforceRateLimit(ctx.username, { action: 'submissions.create', limit: 5, windowSeconds: 3600 });
 
-      if (!input.name || !input.clue || !Number.isFinite(input.lat) || !Number.isFinite(input.lng)) {
+      if (!input.name || !Number.isFinite(input.lat) || !Number.isFinite(input.lng)) {
         throw new TRPCError({
           code: 'BAD_REQUEST',
-          message: 'Location, clue word, and coordinates are required.',
+          message: 'Location name and coordinates are required.',
         });
       }
-      if (!input.imageUrl.startsWith('/api/image-proxy?url=')) {
+      if (!isAllowedSubmissionImageUrl(input.imageUrl)) {
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid image URL.' });
       }
 
@@ -579,7 +607,6 @@ export const appRouter = router({
         id: `ugc-${Date.now()}`,
         name: input.name,
         country: input.country,
-        clue: input.clue,
         lat: input.lat,
         lng: input.lng,
         imageUrl: input.imageUrl,

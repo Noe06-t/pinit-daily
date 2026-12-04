@@ -169,7 +169,7 @@ export function createGameOverView(container: HTMLElement, data: GameOverData, o
 
     const line1 = document.createElement('p');
     line1.className = 'gameover-round-line1';
-    line1.textContent = labels.gameOver.roundSummaryLine(round.roundIndex + 1, round.clue);
+    line1.textContent = labels.gameOver.roundSummaryLine(round.roundIndex + 1);
     info.appendChild(line1);
 
     const line2 = document.createElement('p');

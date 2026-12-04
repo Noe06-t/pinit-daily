@@ -66,14 +66,12 @@ export type TargetReveal = {
   lat: number;
   lng: number;
   funFact: string;
-  clue: string;
 };
 
 export type LocationEntry = {
   id: string;
   name: string;
   country: string;
-  clue: string;
   lat: number;
   lng: number;
   imageUrl: string;
@@ -86,7 +84,6 @@ export type LocationEntry = {
 export type DailyRoundPublic = {
   id: string;
   roundIndex: number;
-  clue: string;
   imageUrl: string;
   sourceLabel: string;
   submittedBy?: string;
@@ -146,7 +143,6 @@ export type LeaderboardResponse = {
 
 export type CompletedRoundRecord = {
   roundIndex: number;
-  clue: string;
   imageUrl: string;
   guessResult: GuessRevealResponse['yourResult'];
   target: TargetReveal;
@@ -167,7 +163,6 @@ export type SubmittedLocation = {
   id: string;
   name: string;
   country: string;
-  clue: string;
   lat: number;
   lng: number;
   imageUrl: string;

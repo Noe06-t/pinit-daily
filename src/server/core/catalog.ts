@@ -7,7 +7,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q237',
     name: 'Vatican City',
     country: 'Vatican City',
-    clue: 'Holy',
     lat: 41.904,
     lng: 12.453,
     imageUrl:
@@ -19,7 +18,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q2844',
     name: 'Brasília',
     country: 'Brazil',
-    clue: 'Federal',
     lat: -15.793889,
     lng: -47.882778,
     imageUrl:
@@ -31,7 +29,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q3551',
     name: 'Rabat',
     country: 'Morocco',
-    clue: 'Capital',
     lat: 34.021111,
     lng: -6.841389,
     imageUrl:
@@ -43,7 +40,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q9141',
     name: 'Taj Mahal',
     country: 'India',
-    clue: 'Marble',
     lat: 27.175,
     lng: 78.041944,
     imageUrl:
@@ -55,7 +51,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5513',
     name: 'Lake Baikal',
     country: 'Russia',
-    clue: 'Freshwater',
     lat: 53.302778,
     lng: 108.004722,
     imageUrl:
@@ -68,7 +63,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q23800',
     name: 'Valletta',
     country: 'Malta',
-    clue: 'Capital',
     lat: 35.897778,
     lng: 14.5125,
     imageUrl:
@@ -80,7 +74,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q2900',
     name: 'Quito',
     country: 'Ecuador',
-    clue: 'Capital',
     lat: -0.22,
     lng: -78.5125,
     imageUrl:
@@ -92,7 +85,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q9202',
     name: 'Statue of Liberty',
     country: 'United States',
-    clue: 'Monument',
     lat: 40.689209,
     lng: -74.044425,
     imageUrl:
@@ -104,7 +96,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q7343',
     name: 'Great Barrier Reef',
     country: 'Australia',
-    clue: 'Over',
     lat: -16.4,
     lng: 145.8,
     imageUrl:
@@ -117,7 +108,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q66485',
     name: 'Jaipur',
     country: 'India',
-    clue: 'Capital',
     lat: 26.915,
     lng: 75.82,
     imageUrl:
@@ -129,7 +119,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q2028',
     name: 'Verona',
     country: 'Italy',
-    clue: 'City',
     lat: 45.438611,
     lng: 10.992778,
     imageUrl:
@@ -141,7 +130,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q36947',
     name: 'Salvador',
     country: 'Brazil',
-    clue: 'Municipality',
     lat: -12.983056,
     lng: -38.492778,
     imageUrl:
@@ -153,7 +141,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q39671',
     name: 'Stonehenge',
     country: 'United Kingdom',
-    clue: 'Neolithic',
     lat: 51.178889,
     lng: -1.826111,
     imageUrl:
@@ -165,7 +152,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q38095',
     name: 'Galapagos Islands',
     country: 'Ecuador',
-    clue: 'Archipelago',
     lat: -0.666667,
     lng: -90.55,
     imageUrl:
@@ -177,7 +163,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q9427',
     name: 'Timbuktu',
     country: 'Mali',
-    clue: 'City',
     lat: 16.773333,
     lng: -2.999444,
     imageUrl:
@@ -189,7 +174,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q7341',
     name: 'Auschwitz',
     country: 'Poland',
-    clue: 'German',
     lat: 50.035833,
     lng: 19.178333,
     imageUrl:
@@ -202,7 +186,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q23513',
     name: 'Phong Nha – Ke Bang National Park',
     country: 'Vietnam',
-    clue: 'World',
     lat: 17.533333,
     lng: 106.15,
     imageUrl:
@@ -214,7 +197,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q22647',
     name: 'Troy',
     country: 'Turkey',
-    clue: 'Ancient',
     lat: 39.9575,
     lng: 26.238889,
     imageUrl:
@@ -227,7 +209,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5582862',
     name: 'Cusco',
     country: 'Peru',
-    clue: 'Historic',
     lat: -13.516944,
     lng: -71.978611,
     imageUrl:
@@ -239,7 +220,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5788',
     name: 'Petra',
     country: 'Jordan',
-    clue: 'Ancient',
     lat: 30.328611,
     lng: 35.441944,
     imageUrl:
@@ -251,7 +231,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q351',
     name: 'Yellowstone National Park',
     country: 'United States',
-    clue: 'First',
     lat: 44.6,
     lng: -110.5,
     imageUrl:
@@ -264,7 +243,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q22889',
     name: 'Bath',
     country: 'United Kingdom',
-    clue: 'City',
     lat: 51.381389,
     lng: -2.359722,
     imageUrl:
@@ -276,7 +254,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q43278',
     name: 'Victoria Falls',
     country: 'Zimbabwe',
-    clue: 'Waterfall',
     lat: -17.924778,
     lng: 25.858056,
     imageUrl:
@@ -288,7 +265,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q80344',
     name: 'Mount Olympus',
     country: 'Greece',
-    clue: 'Mountain',
     lat: 40.083333,
     lng: 22.35,
     imageUrl:
@@ -300,7 +276,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q48435',
     name: 'Basilica and Expiatory Church of the Holy Family',
     country: 'Spain',
-    clue: 'Basilica',
     lat: 41.40369,
     lng: 2.17433,
     imageUrl:
@@ -312,7 +287,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5859',
     name: 'Chichen Itza',
     country: 'Mexico',
-    clue: 'Pre-columbian',
     lat: 20.683056,
     lng: -88.568611,
     imageUrl:
@@ -324,7 +298,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q2946',
     name: 'Palace of Versailles',
     country: 'France',
-    clue: 'Palace',
     lat: 48.804722,
     lng: 2.120278,
     imageUrl:
@@ -337,7 +310,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5747',
     name: 'Palmyra',
     country: 'Syria',
-    clue: 'Ancient',
     lat: 34.550381,
     lng: 38.269791,
     imageUrl:
@@ -349,7 +321,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q120730',
     name: 'Kyoto Prefecture',
     country: 'Japan',
-    clue: 'Prefecture',
     lat: 35.021028,
     lng: 135.755583,
     imageUrl:
@@ -361,7 +332,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q129072',
     name: 'Persepolis',
     country: 'Iran',
-    clue: 'Ancient',
     lat: 29.935,
     lng: 52.89,
     imageUrl:
@@ -374,7 +344,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q126084',
     name: 'Acre',
     country: 'Israel',
-    clue: 'City',
     lat: 32.926111,
     lng: 35.083889,
     imageUrl:
@@ -386,7 +355,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q12192963',
     name: 'Al-Aqsa Mosque',
     country: 'Palestine',
-    clue: 'Main',
     lat: 31.776111,
     lng: 35.235833,
     imageUrl:
@@ -399,7 +367,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q131416',
     name: 'Derbent',
     country: 'Russia',
-    clue: 'City',
     lat: 42.057778,
     lng: 48.288889,
     imageUrl:
@@ -411,7 +378,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5725',
     name: 'Mohenjo-daro',
     country: 'Pakistan',
-    clue: 'Archaeological',
     lat: 27.329167,
     lng: 68.138889,
     imageUrl:
@@ -423,7 +389,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q45178',
     name: 'Sydney Opera House',
     country: 'Australia',
-    clue: 'Multi-venue',
     lat: -33.857058,
     lng: 151.214897,
     imageUrl:
@@ -436,7 +401,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q131013',
     name: 'Acropolis of Athens',
     country: 'Greece',
-    clue: 'Ancient',
     lat: 37.971667,
     lng: 23.726111,
     imageUrl:
@@ -448,7 +412,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q131198',
     name: 'Heard Island and McDonald Islands',
     country: 'Australia',
-    clue: 'Australian',
     lat: -53.078333,
     lng: 73.5075,
     imageUrl:
@@ -461,7 +424,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q170047',
     name: 'Samarra',
     country: 'Iraq',
-    clue: 'City',
     lat: 34.1959,
     lng: 43.88568,
     imageUrl:
@@ -473,7 +435,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q190165',
     name: 'Luang Prabang',
     country: 'Laos',
-    clue: 'Municipality',
     lat: 19.89,
     lng: 102.134722,
     imageUrl:
@@ -485,7 +446,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q38888',
     name: 'Olympia',
     country: 'Greece',
-    clue: 'Town',
     lat: 37.638333,
     lng: 21.63,
     imageUrl:
@@ -498,7 +458,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5832',
     name: 'Axum',
     country: 'Ethiopia',
-    clue: 'Town',
     lat: 14.116667,
     lng: 38.733333,
     imageUrl:
@@ -510,7 +469,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q203197',
     name: 'Kandy',
     country: 'Sri Lanka',
-    clue: 'Capital',
     lat: 7.293056,
     lng: 80.635,
     imageUrl:
@@ -522,7 +480,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q62378',
     name: 'Tower of London',
     country: 'United Kingdom',
-    clue: 'Castle',
     lat: 51.5082,
     lng: -0.076198,
     imageUrl:
@@ -534,7 +491,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q172077',
     name: 'Dome of the Rock',
     country: 'Palestine',
-    clue: 'Islamic',
     lat: 31.778056,
     lng: 35.235278,
     imageUrl:
@@ -546,7 +502,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q180402',
     name: 'Yosemite National Park',
     country: 'United States',
-    clue: 'National',
     lat: 37.7425,
     lng: -119.5375,
     imageUrl:
@@ -558,7 +513,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q178835',
     name: 'Baalbek',
     country: 'Lebanon',
-    clue: 'City',
     lat: 34.006111,
     lng: 36.208611,
     imageUrl:
@@ -570,7 +524,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q54898',
     name: 'San Cristóbal de La Laguna',
     country: 'Spain',
-    clue: 'Municipality',
     lat: 28.485278,
     lng: -16.316667,
     imageUrl:
@@ -582,7 +535,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q190128',
     name: 'Ha Long Bay',
     country: 'Vietnam',
-    clue: 'Unesco',
     lat: 20.9,
     lng: 107.2,
     imageUrl:
@@ -594,7 +546,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q179046',
     name: 'Fatehpur Sikri',
     country: 'India',
-    clue: 'Town',
     lat: 27.091111,
     lng: 77.661111,
     imageUrl:
@@ -606,7 +557,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q172697',
     name: 'Marquesas Islands',
     country: 'France',
-    clue: 'Island',
     lat: -8.9,
     lng: -139.6,
     imageUrl:
@@ -618,7 +568,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q4176',
     name: 'Cologne Cathedral',
     country: 'Germany',
-    clue: 'Roman-catholic',
     lat: 50.941389,
     lng: 6.958333,
     imageUrl:
@@ -630,7 +579,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q35045',
     name: 'Potosí',
     country: 'Bolivia',
-    clue: 'City',
     lat: -19.589167,
     lng: -65.753333,
     imageUrl:
@@ -642,7 +590,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q173532',
     name: 'Byblos',
     country: 'Lebanon',
-    clue: 'Mediterranean',
     lat: 34.116667,
     lng: 35.65,
     imageUrl:
@@ -655,7 +602,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q184427',
     name: 'Ajanta Caves',
     country: 'India',
-    clue: 'Century',
     lat: 20.553417,
     lng: 75.700472,
     imageUrl:
@@ -668,7 +614,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q4527',
     name: 'Western Ghats',
     country: 'India',
-    clue: 'Mountain',
     lat: 10.169722,
     lng: 77.061111,
     imageUrl:
@@ -680,7 +625,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q57357',
     name: "Hadrian's Wall",
     country: 'United Kingdom',
-    clue: 'Defensive',
     lat: 55.024167,
     lng: -2.2925,
     imageUrl:
@@ -692,7 +636,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q569766',
     name: 'Shahrisabz',
     country: 'Uzbekistan',
-    clue: 'City',
     lat: 39.05,
     lng: 66.833333,
     imageUrl:
@@ -704,7 +647,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q179570',
     name: 'Kairouan',
     country: 'Tunisia',
-    clue: 'Tunisian',
     lat: 35.683333,
     lng: 10.1,
     imageUrl:
@@ -716,7 +658,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q5724',
     name: 'Anuradhapura',
     country: 'Sri Lanka',
-    clue: 'City',
     lat: 8.335,
     lng: 80.410833,
     imageUrl:
@@ -728,7 +669,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q200200',
     name: 'Assur',
     country: 'Iraq',
-    clue: 'Archaeological',
     lat: 35.456667,
     lng: 43.2625,
     imageUrl:
@@ -740,7 +680,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q180773',
     name: 'Susa',
     country: 'Iran',
-    clue: 'Ancient',
     lat: 32.189444,
     lng: 48.256111,
     imageUrl:
@@ -752,7 +691,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q214944',
     name: 'Göbekli Tepe',
     country: 'Turkey',
-    clue: 'Neolithic',
     lat: 37.223056,
     lng: 38.9225,
     imageUrl:
@@ -764,7 +702,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q173148',
     name: 'Delos',
     country: 'Greece',
-    clue: 'Island',
     lat: 37.391111,
     lng: 25.271111,
     imageUrl:
@@ -776,7 +713,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q29317',
     name: 'Bagan',
     country: 'Myanmar',
-    clue: 'Ancient',
     lat: 21.1725,
     lng: 94.86,
     imageUrl:
@@ -788,7 +724,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q172613',
     name: 'Teotihuacan',
     country: 'Mexico',
-    clue: 'Ancient',
     lat: 19.6925,
     lng: -98.843889,
     imageUrl:
@@ -800,7 +735,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q223589',
     name: 'Virunga National Park',
     country: 'Democratic Republic of the Congo',
-    clue: 'National',
     lat: -0.5,
     lng: 29.5,
     imageUrl:
@@ -812,7 +746,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q171857',
     name: 'Agra Fort',
     country: 'India',
-    clue: 'Unesco',
     lat: 27.179583,
     lng: 78.021297,
     imageUrl:
@@ -824,7 +757,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q188754',
     name: 'Himeji Castle',
     country: 'Japan',
-    clue: 'Japanese',
     lat: 34.839444,
     lng: 134.693611,
     imageUrl:
@@ -836,7 +768,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q160659',
     name: 'London Eye',
     country: 'United Kingdom',
-    clue: 'Observation',
     lat: 51.503333,
     lng: -0.119722,
     imageUrl:
@@ -848,7 +779,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q192764',
     name: 'Kaziranga National Park',
     country: 'India',
-    clue: 'National',
     lat: 26.666667,
     lng: 93.35,
     imageUrl:
@@ -860,7 +790,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q9213',
     name: 'Lumbini',
     country: 'Nepal',
-    clue: 'Buddhist',
     lat: 27.4814,
     lng: 83.275829,
     imageUrl:
@@ -872,7 +801,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q11812902',
     name: 'Serengeti National Park',
     country: 'Tanzania',
-    clue: 'National',
     lat: -2.4,
     lng: 34.6,
     imageUrl:
@@ -884,7 +812,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q133575',
     name: 'Cave of Altamira',
     country: 'Spain',
-    clue: 'Cave',
     lat: 43.38333,
     lng: -4.11667,
     imageUrl:
@@ -896,7 +823,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q189616',
     name: 'Ellora Caves',
     country: 'India',
-    clue: 'Ancient',
     lat: 20.026389,
     lng: 75.179167,
     imageUrl:
@@ -909,7 +835,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q45957',
     name: 'Red Fort',
     country: 'Mughal Empire',
-    clue: 'Historic',
     lat: 28.655833,
     lng: 77.240278,
     imageUrl:
@@ -921,7 +846,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q106187',
     name: "Giant's Causeway",
     country: 'United Kingdom',
-    clue: 'Rock',
     lat: 55.240833,
     lng: -6.511667,
     imageUrl:
@@ -933,7 +857,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q209217',
     name: 'Great Zimbabwe',
     country: 'Zimbabwe',
-    clue: 'Ruined',
     lat: -20.27,
     lng: 30.933,
     imageUrl:
@@ -946,7 +869,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q156093',
     name: 'Taxila',
     country: 'Pakistan',
-    clue: 'Archaeological',
     lat: 33.745685,
     lng: 72.815207,
     imageUrl:
@@ -959,7 +881,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q188315',
     name: 'Porto Venere',
     country: 'Italy',
-    clue: 'Italian',
     lat: 44.05,
     lng: 9.833333,
     imageUrl:
@@ -971,7 +892,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q179883',
     name: 'Aeolian Islands',
     country: 'Italy',
-    clue: 'Archipelago',
     lat: 38.496667,
     lng: 14.935833,
     imageUrl:
@@ -983,7 +903,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q44112',
     name: 'Cyrene',
     country: 'Libya',
-    clue: 'Ancient',
     lat: 32.823041,
     lng: 21.85727,
     imageUrl:
@@ -995,7 +914,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q180274',
     name: 'Notre-Dame de Chartres',
     country: 'France',
-    clue: 'Medieval',
     lat: 48.447778,
     lng: 1.487778,
     imageUrl:
@@ -1007,7 +925,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q187635',
     name: 'Qutb Minar',
     country: 'India',
-    clue: 'Minaret',
     lat: 28.524355,
     lng: 77.185248,
     imageUrl:
@@ -1019,7 +936,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q216243',
     name: 'Nalanda Mahavihara',
     country: 'India',
-    clue: 'Ancient',
     lat: 25.136797,
     lng: 85.443828,
     imageUrl:
@@ -1031,7 +947,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q47721',
     name: 'Prambanan Temple',
     country: 'Indonesia',
-    clue: 'Hindu',
     lat: -7.752,
     lng: 110.49122,
     imageUrl:
@@ -1043,7 +958,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q192493',
     name: 'Robben Island',
     country: 'South Africa',
-    clue: 'Island',
     lat: -33.805,
     lng: 18.37,
     imageUrl:
@@ -1055,7 +969,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q193325',
     name: 'Merv',
     country: 'Turkmenistan',
-    clue: 'Archaeological',
     lat: 37.662778,
     lng: 62.1925,
     imageUrl:
@@ -1067,7 +980,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q231140',
     name: 'Hiroshima Peace Memorial',
     country: 'Japan',
-    clue: 'Architectural',
     lat: 34.395556,
     lng: 132.453611,
     imageUrl:
@@ -1079,7 +991,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q216059',
     name: 'Mount Tai',
     country: "People's Republic of China",
-    clue: 'Mountain',
     lat: 36.266667,
     lng: 117.1,
     imageUrl:
@@ -1091,7 +1002,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q157603',
     name: 'Q157603',
     country: 'Bolivia',
-    clue: 'Tropical',
     lat: -17.4,
     lng: -57.5,
     imageUrl:
@@ -1104,7 +1014,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q192522',
     name: 'Çatalhöyük',
     country: 'Turkey',
-    clue: 'Archaeological',
     lat: 37.6675,
     lng: 32.828333,
     imageUrl:
@@ -1116,7 +1025,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q487070',
     name: 'Dessau',
     country: 'Germany',
-    clue: 'City',
     lat: 51.834167,
     lng: 12.246111,
     imageUrl:
@@ -1129,7 +1037,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q191763',
     name: 'Itsukushima Shrine',
     country: 'Japan',
-    clue: 'Shinto',
     lat: 34.29577,
     lng: 132.320105,
     imageUrl:
@@ -1141,7 +1048,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q125445',
     name: 'Temple of Heaven',
     country: "People's Republic of China",
-    clue: 'Imperial',
     lat: 39.8822,
     lng: 116.4066,
     imageUrl:
@@ -1153,7 +1059,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q186312',
     name: 'Masada',
     country: 'Judaea',
-    clue: 'Archaeological',
     lat: 31.315556,
     lng: 35.353889,
     imageUrl:
@@ -1165,7 +1070,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q235004',
     name: 'Q235004',
     country: 'Philippines',
-    clue: 'City',
     lat: 17.57472,
     lng: 120.38694,
     imageUrl:
@@ -1178,7 +1082,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q189849',
     name: 'Plitvice Lakes National Park',
     country: 'Croatia',
-    clue: 'National',
     lat: 44.880445,
     lng: 15.616035,
     imageUrl:
@@ -1190,7 +1093,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q3125051',
     name: 'Meteora',
     country: 'Greece',
-    clue: 'Rock',
     lat: 39.7125,
     lng: 21.626667,
     imageUrl:
@@ -1202,7 +1104,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q26732',
     name: 'Hampi',
     country: 'India',
-    clue: 'Ancient',
     lat: 15.334547,
     lng: 76.462162,
     imageUrl:
@@ -1215,7 +1116,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q274131',
     name: 'Everglades National Park',
     country: 'United States',
-    clue: 'One-and-a-half',
     lat: 25.3125,
     lng: -80.6875,
     imageUrl:
@@ -1228,7 +1128,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q192518',
     name: 'Shibam',
     country: 'Yemen',
-    clue: 'Town',
     lat: 15.926944,
     lng: 48.626667,
     imageUrl:
@@ -1240,7 +1139,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q189648',
     name: "Humayun's Tomb",
     country: 'India',
-    clue: 'Tomb',
     lat: 28.593264,
     lng: 77.250602,
     imageUrl:
@@ -1252,7 +1150,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q188938',
     name: 'Djerba',
     country: 'Tunisia',
-    clue: 'Island',
     lat: 33.7837,
     lng: 10.8833,
     imageUrl:
@@ -1264,7 +1161,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q190048',
     name: "Tassili n'Ajjer",
     country: 'Algeria',
-    clue: 'Sandstone',
     lat: 25.666667,
     lng: 9,
     imageUrl:
@@ -1276,7 +1172,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q4513',
     name: 'Mahabodhi Temple',
     country: 'India',
-    clue: 'Buddhist',
     lat: 24.696004,
     lng: 84.991358,
     imageUrl:
@@ -1288,7 +1183,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q31347',
     name: 'Grand Canal',
     country: "People's Republic of China",
-    clue: 'Longest',
     lat: 30.261389,
     lng: 120.223889,
     imageUrl:
@@ -1300,7 +1194,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q61750',
     name: 'Tiwanaku',
     country: 'Bolivia',
-    clue: 'Archaeological',
     lat: -16.554722,
     lng: -68.673333,
     imageUrl:
@@ -1312,7 +1205,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q191504',
     name: 'Leptis Magna',
     country: 'Libya',
-    clue: 'Ancient',
     lat: 32.638332,
     lng: 14.290496,
     imageUrl:
@@ -1324,7 +1216,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q309436',
     name: 'Aït Benhaddou',
     country: 'Morocco',
-    clue: 'Historical',
     lat: 31.05,
     lng: -7.133333,
     imageUrl:
@@ -1336,7 +1227,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q106636',
     name: 'Bam',
     country: 'Iran',
-    clue: 'City',
     lat: 29.106111,
     lng: 58.356944,
     imageUrl:
@@ -1348,7 +1238,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q970717',
     name: 'Kathmandu Valley',
     country: 'Nepal',
-    clue: 'Valley',
     lat: 27.703944,
     lng: 85.308583,
     imageUrl:
@@ -1360,7 +1249,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q1217726',
     name: 'Ngorongoro Conservation Area',
     country: 'Tanzania',
-    clue: 'World',
     lat: -3.21,
     lng: 35.46,
     imageUrl:
@@ -1372,7 +1260,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q184429',
     name: 'Danube Delta',
     country: 'Romania',
-    clue: 'River',
     lat: 45.2,
     lng: 29.5,
     imageUrl:
@@ -1385,7 +1272,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q4519',
     name: 'Naqsh-e Jahan Square',
     country: 'Iran',
-    clue: 'Square',
     lat: 32.658222,
     lng: 51.677333,
     imageUrl:
@@ -1397,7 +1283,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q2620036',
     name: 'Nazca Lines',
     country: 'Peru',
-    clue: 'Large',
     lat: -14.6975,
     lng: -75.135,
     imageUrl:
@@ -1409,7 +1294,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q4523',
     name: 'Chogha Zanbil',
     country: 'Iran',
-    clue: 'Complex',
     lat: 32.008333,
     lng: 48.520833,
     imageUrl:
@@ -1421,7 +1305,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q650872',
     name: 'Okavango Delta',
     country: 'Botswana',
-    clue: 'River',
     lat: -19.4,
     lng: 22.9,
     imageUrl:
@@ -1433,7 +1316,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q230025',
     name: 'Pasargadae',
     country: 'Iran',
-    clue: 'Ancient',
     lat: 30.2,
     lng: 53.179444,
     imageUrl:
@@ -1446,7 +1328,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q181427',
     name: 'Palenque',
     country: 'Mexico',
-    clue: 'Former',
     lat: 17.484167,
     lng: -92.046389,
     imageUrl:
@@ -1458,7 +1339,6 @@ export const WIKIDATA_CATALOG: LocationEntry[] = [
     id: 'wd-q184534',
     name: 'Selimiye Mosque',
     country: 'Turkey',
-    clue: 'Mosque',
     lat: 41.678056,
     lng: 26.559444,
     imageUrl:
